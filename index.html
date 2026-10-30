@@ -6,7 +6,7 @@
     <title>Blanns Lapening — Fullstack Developer</title>
     <meta
       name="description"
-      content="Blanns Lapening is a web developer specializing in WordPress, Elementor, Laravel, Angular, React, Vue, responsive websites, and UI development."
+      content="Blanns Lapening builds responsive websites, e-commerce stores, and custom web applications, with experience in SEO, WordPress, multiple website builders, Laravel, React, Angular, and Vue."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -722,21 +722,21 @@
         transform: translateY(-6px);
       }
       .work .thumb {
-        aspect-ratio: 4/3;
+        aspect-ratio: 1903 / 910;
         position: relative;
         overflow: hidden;
-        background: linear-gradient(160deg, #0a1224, #12306b);
+        background: var(--raise);
       }
       .work .thumb img {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
       }
       .work:hover .thumb img {
-        transform: scale(1.05);
+        transform: none;
       }
       .work-body {
         padding: 1.2rem 1.3rem 1.5rem;
@@ -1024,9 +1024,35 @@
           grid-template-columns: 1fr;
         }
       }
+
+      .static-view .rise { opacity: 1; transform: none; }
+      .static-view .about-stage { height: auto; }
+      .static-view .about-image { position: relative; }
+      .static-view .about-card { position: relative; left: auto; top: auto; transform: none; visibility: visible; width: 100%; margin-top: 1rem; }
+      /* Reading progress, interactive card lighting, and accent motion. */
+      .reading-progress { position: fixed; inset: 0 auto auto 0; z-index: 100; width: 100%; height: 3px; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+      .hero-h1 { font-size: clamp(2.6rem, 7.7vw, 6.8rem); }
+      .hero-h1 .mask:last-child span { color: var(--cyan); }
+      .hero-kicker { display: flex; align-items: center; gap: .65rem; color: var(--dim); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1.4rem; }
+      .hero-kicker::before { content: ''; width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 18px var(--cyan); animation: signal 3s ease-in-out infinite; }
+      @keyframes signal { 50% { box-shadow: 0 0 4px var(--cyan); } }
+      .work { position: relative; isolation: isolate; }
+      .work::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(420px circle at var(--light-x, 50%) var(--light-y, 50%), rgba(0,200,255,.12), transparent 65%); transition: opacity .35s; }
+      .work:hover::after, .work:focus-within::after { opacity: 1; }
+      .work:focus-within { border-color: var(--cyan); }
+      .work-body .project-note { margin-top: 1rem; padding-left: .8rem; border-left: 2px solid var(--cyan); font-size: .82rem; }
+      .original-link { display: inline-block; margin-top: .7rem; color: var(--cyan); font-size: .85rem; text-decoration: underline; text-underline-offset: 4px; }
+      .taskon-preview { height: 100%; padding: 7%; display: flex; flex-direction: column; justify-content: space-between; background: #f5f9f8; color: #438b8b; }
+      .taskon-preview strong { font-family: var(--display); font-size: clamp(1.3rem, 3vw, 2.6rem); line-height: 1.05; letter-spacing: -.04em; }
+      .taskon-preview span { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+      .btn-solid { position: relative; overflow: hidden; }
+      .btn-solid::after { content: ''; position: absolute; inset: -60% auto -60% -80%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent); transform: skewX(-20deg); transition: left .65s; pointer-events: none; }
+      .btn-solid:hover::after, .btn-solid:focus-visible::after { left: 140%; }
+      @media (prefers-reduced-motion: reduce) { .work:hover, .work:hover .thumb img { transform: none; } }
     </style>
   </head>
   <body>
+    <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#about">Skip to content</a>
 
     <nav class="nav" id="nav">
@@ -1066,14 +1092,13 @@
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="hero-inner">
         <img class="hero-logo" data-logo alt="Blanns logo" />
+        <p class="hero-kicker">Web developer / Creative problem solver</p>
         <h1 class="hero-h1">
-          <span class="mask"><span>Design the vision.</span></span>
-          <span class="mask"><span>Build the solution.</span></span>
+          <span class="mask"><span>Websites that stand out.</span></span>
+          <span class="mask"><span>Built to work harder.</span></span>
         </h1>
         <p class="hero-sub">
-          I'm Blanns Lapening — a web developer specializing in WordPress and
-          modern web technologies, turning ideas and designs into responsive,
-          functional websites since 2019.
+          I'm Blanns Lapening, a web developer turning ambitious ideas into polished websites, online stores, and custom applications. Your next launch. Your team's next developer. Let's build it.
         </p>
         <div class="hero-cta">
           <a class="btn btn-solid" href="#works"
@@ -1092,25 +1117,26 @@
       <section class="about" id="about">
         <div class="wrap">
           <div class="about-copy">
-            <h2>About Me</h2>
+            <h2>Your ideas.<br />My craft.</h2>
             <p>
-              I'm <strong>Blanns Lapening</strong>, a web developer with 4 years
-              of experience building modern, responsive, and user-friendly
-              websites and web applications.
+              I'm <strong>Blanns Lapening</strong>. I help businesses and teams turn designs, complex requirements, and unfinished ideas into websites people enjoy using.
             </p>
 
             <p>
-              I specialize in WordPress and Elementor, along with front-end and
-              full-stack development using Laravel, Angular, React, and Vue. I
-              also work with Shopify, Figma-to-WordPress implementation, landing
-              pages, website redesigns, responsive improvements,
-              troubleshooting, and ongoing website maintenance.
+              I work across WordPress and a range of website builders, including
+              Bricks and Elementor, as well as Shopify, Wix, Squarespace,
+              and custom development using Laravel,
+              Angular, React, and Vue. From Figma-to-website implementation to
+              redesigns, SEO, troubleshooting, and ongoing maintenance, I help
+              businesses build and improve their online presence.
             </p>
 
             <p>
-              My goal is simple: turn ideas and designs into websites that look
-              polished, work smoothly, and provide a great experience across
-              devices.
+              From a carefully built landing page to a custom integration, I bring attention to the details that make a website feel right: clear interfaces, responsive layouts, and reliable functionality.
+            </p>
+            <p>
+              I also provide SEO services to help businesses improve their
+              search visibility and make their websites easier to discover.
             </p>
             <a href="#works" class="view-work"
               >View My Work
@@ -1138,12 +1164,12 @@
 
             <article class="about-card card-1">
               <span class="card-number">02</span>
-              <h3>WordPress & E-Commerce</h3>
+              <h3>WordPress, Website Builders & E-Commerce</h3>
               <p>
                 I build and manage WordPress websites and e-commerce stores
-                using Elementor, WooCommerce, and Shopify, along with custom
-                CSS, JavaScript, and integrations to create responsive,
-                functional, and user-friendly online stores.
+                using Bricks, Elementor, and other website builders, with
+                WooCommerce and Shopify for e-commerce. Custom CSS, JavaScript,
+                and integrations help bring each site's requirements to life.
               </p>
             </article>
 
@@ -1190,7 +1216,7 @@
         <div class="stack-head">
           <h2 class="sec-h2 rise">What I build with</h2>
           <p class="rise">
-            Keep scrolling — the grid unwinds into the tools I reach for most.
+            Design to development. Storefront to custom application. The tools behind the work.
           </p>
         </div>
 
@@ -1256,6 +1282,7 @@
               data-name="Cloudflare"
             ></div>
             <div class="chip" data-icon="cloudways" data-name="Cloudways"></div>
+            <div class="chip" data-icon="wpengine" data-mono="WP" data-name="WP Engine"></div>
             <div class="chip" data-icon="godaddy" data-name="GoDaddy"></div>
             <div
               class="chip"
@@ -1294,7 +1321,7 @@
               <!-- swap in your screenshot: images/project-featured.jpg -->
               <img
                 src="images/notable.jpg"
-                alt="Featured project screenshot"
+                alt="Notable Design Co website preview"
                 onerror="this.remove()"
               />
               <span class="shot-tag">Live site</span>
@@ -1303,9 +1330,7 @@
               <h3 class="rise">Notable Design Co</h3>
               <div class="rise">
                 <p>
-                  Short description of the project. What the client needed, what
-                  you designed and built, and what changed for them once it
-                  launched. Two or three sentences is plenty here.
+                  A responsive WordPress website for a design studio, built with Bricks Builder. A considered layout gives the work room to shine and helps visitors explore the studio across devices.
                 </p>
                 <ul class="feature-facts">
                   <li>WordPress</li>
@@ -1324,9 +1349,20 @@
         <div class="works-wrap">
           <div class="works-head">
             <p class="eyebrow rise">Selected works</p>
-            <h2 class="sec-h2 rise">Recent builds</h2>
+            <h2 class="sec-h2 rise">Real brands. Thoughtful builds.</h2>
           </div>
           <div class="works-grid">
+            <a class="work rise taskon-work" href="https://getyourtaskon.com/" target="_blank" rel="noopener noreferrer">
+              <div class="thumb taskon-thumb">
+                <div class="taskon-preview"><span>TaskOn eCommerce</span><strong>Retention marketing.<br />Lasting connections.</strong><span>Klaviyo / Email / SMS</span></div>
+                <img src="images/Task%20on.png" alt="TaskOn homepage with retention marketing headline and eCommerce imagery" loading="lazy" onerror="this.remove()" />
+              </div>
+              <div class="work-body">
+                <h3>TaskOn eCommerce</h3>
+                <p>A retention marketing agency website presenting Klaviyo email and SMS services for eCommerce brands, with service highlights, case studies, and clear consultation calls to action.</p>
+                <div class="work-meta"><span class="work-link">Explore website &#8599;</span><span>Agency / eCommerce</span></div>
+              </div>
+            </a>
             <a
               class="work rise"
               href="https://affinity24.com/"
@@ -1400,12 +1436,7 @@
                 </div>
               </div>
             </a>
-            <a
-              class="work rise"
-              href="https://holygrailwine.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <article class="work rise">
               <div class="thumb">
                 <img
                   src="images/holy-grail.jpg"
@@ -1421,8 +1452,10 @@
                   Glassware Packer to manage wine orders and split shipments
                   between wine and glassware.
                 </p>
+                <p class="project-note">The live website may include layout changes made by the owner after my work was completed.</p>
+                <a class="original-link" href="https://www.figma.com/proto/ep1cOAUTT3vyrrvZ7n9G3K/Holy-Grail--Copy---Copy---Copy-?node-id=10682-8459&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=10597%3A6296" target="_blank" rel="noopener noreferrer">View my original version in Figma &#8599;</a>
                 <div class="work-meta">
-                  <span class="work-link">
+                  <a class="work-link" href="https://holygrailwine.com/" target="_blank" rel="noopener noreferrer">
                     View Website
                     <svg
                       viewBox="0 0 24 24"
@@ -1433,10 +1466,10 @@
                     >
                       <path d="M7 17L17 7M17 7H7M17 7V17" />
                     </svg>
-                  </span>
+                  </a>
                 </div>
               </div>
-            </a>
+            </article>
             <a
               class="work rise"
               href="https://drrooter-plumbing.com/"
@@ -1514,12 +1547,12 @@
       <!-- ============ CONTACT ============ -->
       <section class="band contact" id="contact">
         <p class="eyebrow rise" style="justify-content: center">Contact</p>
-        <h2 class="sec-h2 rise">Have a project in mind?</h2>
-        <a class="mailto rise" href="mailto:hello@blanns.dev"
+        <h2 class="sec-h2 rise">Let's build your next big thing.</h2>
+        <a class="mailto rise" href="mailto:blannslapening@gmail.com"
           >blannslapening@gmail.com</a
         >
         <p class="contact-sub rise">
-          Tell me what you're building and where it's stuck.
+          Hiring a developer or planning a launch? Tell me what you have in mind. I can help bring the design, development, and details together.
         </p>
         <ul class="socials">
           <li>
@@ -1744,7 +1777,10 @@
           });
         })();
 
-        if (!window.gsap) return;
+        if (!window.gsap || !window.ScrollTrigger || reduce) {
+          document.body.classList.add("static-view");
+          return;
+        }
         gsap.registerPlugin(ScrollTrigger);
         ScrollTrigger.config({ ignoreMobileResize: true });
         addEventListener("load", function () {
@@ -2279,6 +2315,30 @@
             });
           });
         })();
+      })();
+    </script>
+    <script>
+      (() => {
+        const progress = document.querySelector('.reading-progress');
+        let queued = false;
+        const update = () => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ')';
+          queued = false;
+        };
+        addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+        addEventListener('resize', update);
+        addEventListener('load', update);
+        update();
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.querySelectorAll('.work').forEach(card => {
+            card.addEventListener('pointermove', e => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--light-x', (e.clientX - rect.left) + 'px');
+              card.style.setProperty('--light-y', (e.clientY - rect.top) + 'px');
+            });
+          });
+        }
       })();
     </script>
   </body>
